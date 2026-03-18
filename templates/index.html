@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pharmacy Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='static.css') }}">
+</head>
+<body>
+
+<div class="container">
+<h1>Pharmacy Management System</h1>
+
+<form class="form"
+{% if edit %}
+action="/update/{{ edit[0] }}"
+{% else %}
+action="/add"
+{% endif %}
+method="post">
+
+<input name="ref_no" placeholder="Reference No" value="{{ edit[1] if edit }}" required>
+<input name="company" placeholder="Company Name" value="{{ edit[2] if edit }}" required>
+<input name="type" placeholder="Medicine Type" value="{{ edit[3] if edit }}" required>
+<input name="name" placeholder="Medicine Name" value="{{ edit[4] if edit }}" required>
+<input name="lot" placeholder="Lot No" value="{{ edit[5] if edit }}" required>
+<input name="issue" type="date" value="{{ edit[6] if edit }}" required>
+<input name="exp" type="date" value="{{ edit[7] if edit }}" required>
+<input name="uses" placeholder="Uses" value="{{ edit[8] if edit }}">
+<input name="side" placeholder="Side Effects" value="{{ edit[9] if edit }}">
+<input name="precaution" placeholder="Precautions" value="{{ edit[10] if edit }}">
+<input name="dosage" placeholder="Dosage" value="{{ edit[11] if edit }}">
+<input name="price" type="number" step="0.01" placeholder="Price" value="{{ edit[12] if edit }}" required>
+<input name="qty" type="number" placeholder="Quantity" value="{{ edit[13] if edit }}" required>
+
+{% if edit %}
+<button class="btn update">Update Medicine</button>
+<a class="btn reset" href="/">Cancel</a>
+{% else %}
+<button class="btn add">Add Medicine</button>
+{% endif %}
+</form>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Ref No</th>
+    <th>Company</th>
+    <th>Type</th>
+    <th>Medicine</th>
+    <th>Lot No</th>
+    <th>Issue Date</th>
+    <th>Expiry Date</th>
+    <th>Uses</th>
+    <th>Side Effects</th>
+    <th>Precautions</th>
+    <th>Dosage</th>
+    <th>Price</th>
+    <th>Qty</th>
+    <th>Actions</th>
+</tr>
+
+{% for m in medicines %}
+<tr>
+    <td>{{ m[0] }}</td>
+    <td>{{ m[1] }}</td>
+    <td>{{ m[2] }}</td>
+    <td>{{ m[3] }}</td>
+    <td>{{ m[4] }}</td>
+    <td>{{ m[5] }}</td>
+    <td>{{ m[6] }}</td>
+    <td>{{ m[7] }}</td>
+    <td>{{ m[8] }}</td>
+    <td>{{ m[9] }}</td>
+    <td>{{ m[10] }}</td>
+    <td>{{ m[11] }}</td>
+    <td>{{ m[12] }}</td>
+    <td>{{ m[13] }}</td>
+    <td>
+        <a class="btn small edit" href="/edit/{{ m[0] }}">Update</a>
+        <a class="btn small delete"
+           href="/delete/{{ m[0] }}"
+           onclick="return confirm('Delete this medicine?')">
+           Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+</body>
+</html>
+
